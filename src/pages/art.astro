@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { artworks, caption } from '../data/art';
+---
+<Base title="Art" description="Paintings and drawings by Carolina Miao.">
+  <section class="wrap">
+    <h1>Studio work</h1>
+    <p class="lede">Paintings and drawings, 2021–2023. I’m especially interested in how light and composition guide attention.</p>
+    <div class="gallery">
+      {artworks.map((a) => (
+        <figure>
+          <img src={a.src} width={a.w} height={a.h} alt={a.alt} loading="lazy" decoding="async" />
+          {(a.title || caption(a)) && (
+            <figcaption>
+              {a.title && <span class="t">{a.title}</span>}
+              {a.title && caption(a) && <br />}
+              {caption(a) && <span class="m">{caption(a)}</span>}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: clamp(2rem, 7vw, 5rem) 0 0;
+  }
+  .lede { font-family: var(--serif); font-size: var(--step-1); max-width: var(--measure); color: var(--graphite); margin: 1.25rem 0 clamp(2.5rem, 6vw, 4rem); }
+  .gallery { columns: 5 17rem; column-gap: clamp(1rem, 2.5vw, 2rem); }
+  figure { break-inside: avoid; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
+  figure img { width: 100%; height: auto; }
+  figcaption { font-size: var(--step--1); margin-top: 0.6rem; }
+  .t { font-style: italic; }
+  .m { color: var(--graphite); }
+</style>

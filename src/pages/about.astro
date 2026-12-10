@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="About">
+  <section class="wrap about">
+    <div class="portrait ph" style="aspect-ratio: 4/5"><span>Portrait</span></div>
+    <div class="text">
+      <h1>About</h1>
+      <div class="prose">
+        <p>Placeholder — a short paragraph in your own voice: what drew you to design, how art and engineering psychology show up in the way you work.</p>
+        <p>Placeholder — what you are looking for next.</p>
+      </div>
+      <ul class="links">
+        <li><a href={site.resume}>Résumé (PDF)</a></li>
+        <li><a href={`mailto:${site.email}`}>Email</a></li>
+        {site.linkedin && <li><a href={site.linkedin}>LinkedIn</a></li>}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+    padding-top: clamp(2rem, 7vw, 5rem);
+  }
+  h1 { font-size: var(--step-4); font-weight: 560; letter-spacing: -0.03em; line-height: 1; margin: 0; }
+  .prose { font-family: var(--serif); font-size: 1.125rem; line-height: 1.7; max-width: var(--measure); margin-top: 1.75rem; }
+  .links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  @media (max-width: 44rem) {
+    .about { grid-template-columns: 1fr; }
+    .portrait { max-width: 20rem; }
+  }
+</style>

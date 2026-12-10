@@ -1,0 +1,83 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/source-serif-4';
+
+:root {
+  --paper: #f4f5f2;
+  --ink: #1d2333;
+  --graphite: #5e6573;
+  --rule: #d5d8d2;
+  --cobalt: #2e46d1;
+  --wash: #e6e9f6;
+
+  --sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  /* 1.333 modular scale */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.333rem;
+  --step-2: 1.777rem;
+  --step-3: 2.369rem;
+  --step-4: clamp(2.6rem, 5.5vw, 6rem);
+  --step-5: clamp(2.5rem, min(6.5vw, 11vh), 7rem); /* 首页大标题：同时参考窗口宽和高，取较小值，保证完整显示 */
+
+  --gutter: clamp(1.25rem, 4vw, 5rem);
+  --max: none; /* 内容铺满整个窗口，不设宽度上限 */
+  --measure: 68ch; /* 正文行宽，约 70 个字符；字号变大时一起变宽 */
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  font-optical-sizing: auto;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration-color: var(--cobalt); text-underline-offset: 0.2em; }
+a:hover { color: var(--cobalt); }
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 0.75rem; z-index: 10; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* placeholder image block */
+.ph {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 11px, rgba(46, 70, 209, 0.07) 11px 12px),
+    var(--wash);
+  display: grid;
+  place-items: center;
+  color: var(--graphite);
+  font-size: var(--step--1);
+}

@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import GazeHero from '../components/GazeHero.astro';
+import { getCollection } from 'astro:content';
+import { artworks, caption } from '../data/art';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const artPreview = artworks.slice(0, 5);
+---
+<Base>
+  <GazeHero />
+
+  <section id="work" class="work wrap" aria-labelledby="work-title">
+    <h2 id="work-title">Selected work</h2>
+    <ol class="projects">
+      {projects.map((p) => (
+        <li>
+          <a class="project" href={`/work/${p.id}`}>
+            <div class:list={['cover', { ph: !p.data.cover }]} style={p.data.cover ? undefined : 'aspect-ratio: 16/10'}>
+              {p.data.cover ? <img src={p.data.cover} alt={p.data.coverAlt} loading="lazy" /> : <span>Cover image</span>}
+            </div>
+            <div class="text">
+              <h3>{p.data.title}</h3>
+              <p class="summary">{p.data.summary}</p>
+              <p class="meta">{p.data.context ?? p.data.role}<br />{p.data.timeline}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="art-teaser wrap" aria-labelledby="art-title">
+    <div class="art-head">
+      <h2 id="art-title">Studio work</h2>
+      <a href="/art">See all art</a>
+    </div>
+    <div class="strip">
+      {artPreview.map((a) => (
+        <figure>
+          <img src={a.src} width={a.w} height={a.h} alt={a.alt} loading="lazy" decoding="async" />
+          {caption(a) && <figcaption>{caption(a)}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 2rem;
+  }
+  .work { padding-top: clamp(2rem, 6vw, 4rem); }
+  .projects { list-style: none; margin: 0; padding: 0; }
+  .projects li { border-top: 1px solid var(--rule); }
+  .projects li:last-child { border-bottom: 1px solid var(--rule); }
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    text-decoration: none;
+  }
+  .projects li:nth-child(even) .cover { order: 2; }
+  .cover { overflow: hidden; }
+  .cover img { width: 100%; height: auto; }
+  .project h3 {
+    font-size: clamp(1.9rem, 3vw, 3.4rem);
+    font-weight: 560;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .project:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--cobalt); }
+  .summary {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 1.45vw, 1.6rem);
+    max-width: 44rem;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 1rem 0 0;
+  }
+  .meta { color: var(--graphite); font-size: var(--step--1); margin: 1rem 0 0; }
+
+  .art-teaser { padding-top: clamp(4rem, 10vw, 7rem); }
+  .art-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: end;
+  }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; }
+  figcaption { font-size: var(--step--1); color: var(--graphite); margin-top: 0.6rem; }
+
+  @media (max-width: 44rem) {
+    .project { grid-template-columns: 1fr; }
+    .projects li:nth-child(even) .cover { order: 0; }
+    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((p, i) => ({
+    params: { slug: p.id },
+    props: { project: p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article class="case">
+    <header class="wrap head">
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+    </header>
+
+    <div class="wrap">
+      <div class:list={['cover', { ph: !d.cover }]} style={d.cover ? undefined : 'aspect-ratio: 16/7'}>
+        {d.cover ? <img src={d.cover} alt={d.coverAlt} /> : <span>Cover image</span>}
+      </div>
+    </div>
+
+    <div class="wrap body">
+      <aside class="facts-col" aria-label="Project details">
+        <dl class="facts">
+          <div><dt>Role</dt><dd>{d.role}</dd></div>
+          <div><dt>Timeline</dt><dd>{d.timeline}</dd></div>
+          {d.context && <div><dt>Context</dt><dd>{d.context}</dd></div>}
+          {d.team && <div><dt>Team</dt><dd>{d.team}</dd></div>}
+          {d.tools.length > 0 && <div><dt>Tools</dt><dd>{d.tools.join(', ')}</dd></div>}
+        </dl>
+        {d.links.length > 0 && (
+          <p class="links">
+            {d.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}<span class="visually-hidden"> (opens in a new tab)</span></a>)}
+          </p>
+        )}
+      </aside>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    {next && next.id !== project.id && (
+      <nav class="wrap next" aria-label="Next project">
+        <p>Next project</p>
+        <a href={`/work/${next.id}`}>{next.data.title}</a>
+      </nav>
+    )}
+  </article>
+</Base>
+
+<style>
+  .head { padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); }
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .summary {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 1.6vw, 1.6rem);
+    line-height: 1.45;
+    max-width: 48rem;
+    margin: 1.5rem 0 0;
+  }
+  .cover img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* 两栏：左边项目信息（滚动时停住），右边正文 */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 3.2fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .facts-col {
+    position: sticky;
+    top: 2rem;
+  }
+  .facts {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  dt { font-size: var(--step--1); color: var(--graphite); }
+  dd { margin: 0.2rem 0 0; }
+  .links { margin: 1.75rem 0 0; display: flex; gap: 1.5rem; }
+  .links a {
+    font-weight: 600;
+    color: var(--cobalt);
+    text-decoration-thickness: 2px;
+  }
+
+  .prose {
+    font-family: var(--serif);
+    font-size: clamp(1.125rem, 1vw + 0.4rem, 1.375rem);
+    line-height: 1.7;
+  }
+  /* 文字保持易读的行宽；图片占满整个右栏 */
+  .prose > :global(*:not(figure)) { max-width: var(--measure); }
+  .prose > :global(:first-child) { margin-top: 0; }
+  .prose :global(h2) {
+    font-family: var(--sans);
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 3.5rem 0 1rem;
+  }
+  .prose :global(h3) { font-family: var(--sans); font-size: var(--step-1); font-weight: 600; margin: 2.5rem 0 0.75rem; }
+  .prose :global(p) { margin: 0 0 1.25rem; }
+  .prose :global(blockquote) {
+    margin: 2rem 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--cobalt);
+    color: var(--graphite);
+  }
+  .prose :global(figure) { margin: 3rem 0; }
+  .prose :global(figure img) {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+  }
+  .prose :global(figcaption) {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--graphite);
+    max-width: var(--measure);
+    margin: 0.9rem 0 0;
+  }
+  .prose :global(ul) { padding-left: 1.2rem; margin: 0 0 1.25rem; }
+  .prose :global(li) { margin-bottom: 0.5rem; }
+  .prose :global(strong) { font-weight: 650; }
+
+  @media (max-width: 56rem) {
+    .body { grid-template-columns: 1fr; }
+    .facts-col { position: static; }
+    .facts { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  }
+
+  .next {
+    margin-top: clamp(4rem, 10vw, 7rem);
+    padding-top: 2rem;
+    background: linear-gradient(var(--rule), var(--rule)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+  }
+  .next p { margin: 0; color: var(--graphite); font-size: var(--step--1); }
+  .next a {
+    font-size: var(--step-3);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+  }
+  .next a:hover { text-decoration: underline; text-decoration-color: var(--cobalt); }
+</style>
