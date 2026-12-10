@@ -76,9 +76,13 @@ const d = project.data;
     max-width: 48rem;
     margin: 1.5rem 0 0;
   }
+  /* 图片不放大超过原始尺寸，避免发虚；较小的图居中放在浅色底上 */
+  .cover { background: var(--wash); }
   .cover img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
+    margin-inline: auto;
   }
 
   /* 两栏：左边项目信息（滚动时停住），右边正文 */
