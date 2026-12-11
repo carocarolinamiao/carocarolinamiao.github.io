@@ -3,7 +3,8 @@ import { site } from '../data/site';
 ---
 <section class="hero wrap" aria-labelledby="hero-title">
   <canvas class="gaze" aria-hidden="true"></canvas>
-  <h1 id="hero-title">{site.tagline}</h1>
+  <h1 id="hero-title">{site.name.split(' ').map((w) => <span>{w}</span>)}</h1>
+  <p class="tagline">{site.tagline}</p>
   <p class="intro">{site.intro}</p>
   <p class="hint" aria-hidden="true">Move your cursor slowly. The circles are where you looked, numbered in order — a gaze plot, the way eye-tracking studies draw them.</p>
 </section>
@@ -11,8 +12,8 @@ import { site } from '../data/site';
 <style>
   .hero {
     position: relative;
-    padding-block: clamp(3rem, 10vw, 7rem) clamp(3rem, 8vw, 5rem);
-    min-height: min(80vh, 46rem);
+    padding-block: 7rem 5rem;
+    min-height: 40rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -24,26 +25,34 @@ import { site } from '../data/site';
     height: 100%;
     pointer-events: none;
   }
+  /* 名字是首页最大的字：同时参考窗口宽和高，保证完整显示 */
   h1 {
     position: relative;
-    font-size: var(--step-5);
-    font-weight: 560;
+    font-size: 8.5rem;
+    font-weight: 600;
     font-variation-settings: 'wdth' 85;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
     margin: 0;
-    max-width: min(17ch, 100%);
-    overflow-wrap: break-word;
-    text-wrap: balance;
+  }
+  h1 span { display: block; }
+  .tagline {
+    position: relative;
+    font-size: 2.35rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    max-width: 24ch;
+    margin: 2rem 0 0;
   }
   .intro {
     position: relative;
     font-family: var(--serif);
-    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+    font-size: 1.55rem;
     line-height: 1.45;
     color: var(--graphite);
     max-width: 40rem;
-    margin: 2rem 0 0;
+    margin: 1rem 0 0;
   }
   .hint {
     position: relative;
@@ -51,6 +60,12 @@ import { site } from '../data/site';
     color: var(--graphite);
     max-width: 30rem;
     margin: 1.5rem 0 0;
+  }
+  @media (max-width: 39.99em) {
+    .hero { padding-block: 4rem 3rem; min-height: 0; }
+    h1 { font-size: 3rem; }
+    .tagline { font-size: 1.5rem; margin-top: 1.25rem; }
+    .intro { font-size: 1.25rem; }
   }
   @media (hover: none), (prefers-reduced-motion: reduce) {
     .hint { display: none; }
@@ -93,11 +108,15 @@ import { site } from '../data/site';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    // 圆圈和编号跟页面一起等比例缩放（以 1440px 宽为基准）；手机上用固定比例
+    const scale = () => (w >= 640 ? w / 1440 : 0.6);
+
     function draw(now: number) {
       ctx.clearRect(0, 0, w, h);
+      const k = scale();
       const live = fixes.filter((f) => reduce || !canHover || now - f.t < FADE_MS);
-      ctx.lineWidth = 1.25;
-      ctx.font = '600 11px "Bricolage Grotesque Variable", sans-serif';
+      ctx.lineWidth = 1.25 * k;
+      ctx.font = `600 ${11 * k}px "Bricolage Grotesque Variable", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       live.forEach((f, i) => {
@@ -115,7 +134,7 @@ import { site } from '../data/site';
         ctx.globalAlpha = alpha * 0.14;
         ctx.fillStyle = cobalt;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, f.r * k, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = alpha * 0.9;
         ctx.strokeStyle = cobalt;

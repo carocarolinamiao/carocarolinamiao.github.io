@@ -18,10 +18,10 @@
   --step-1: 1.333rem;
   --step-2: 1.777rem;
   --step-3: 2.369rem;
-  --step-4: clamp(2.6rem, 5.5vw, 6rem);
-  --step-5: clamp(2.5rem, min(6.5vw, 11vh), 7rem); /* 首页大标题：同时参考窗口宽和高，取较小值，保证完整显示 */
+  --step-4: 5rem;
+  --step-5: 6rem;
 
-  --gutter: clamp(1.25rem, 4vw, 5rem);
+  --gutter: 3.6rem;
   --max: none; /* 内容铺满整个窗口，不设宽度上限 */
   --measure: 68ch; /* 正文行宽，约 70 个字符；字号变大时一起变宽 */
 }
@@ -31,6 +31,23 @@
 *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
+
+/*
+  等比例缩放：电脑窗口（≥640px）下，页面以 1440px 宽为设计基准，
+  1rem = 窗口宽度 / 90（1440px 时正好 16px）。所有尺寸都用 rem，
+  所以拉大缩小窗口时，文字、图片、间距按同一比例变化，排版保持不变。
+  手机（<640px）用固定 16px 和单独的手机排版。
+*/
+@media (min-width: 40em) {
+  html { font-size: calc(100vw / 90); }
+}
+@media (max-width: 39.99em) {
+  :root {
+    --step-4: 2.6rem;
+    --step-5: 3rem;
+    --gutter: 1.25rem;
+  }
+}
 
 body {
   margin: 0;
