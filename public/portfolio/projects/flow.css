@@ -1,0 +1,28 @@
+nav{max-height:90vh;overflow:auto}nav a{font-size:14px;padding:5px 0}
+.matrix,.journey,.options,.map,.flow,.mocks{margin:28px 0;font-size:16px}
+.matrix>div,.options,.journey,.map>div,.mocks{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.matrix>div{padding:18px 0;border-block-start:1px solid var(--line)}
+.options{grid-template-columns:1fr 1fr}.options>div,.journey>div,.map,.flow{background:var(--panel);padding:24px}
+.options>div+div{background:var(--product);color:white}
+.journey{grid-template-columns:repeat(4,1fr);gap:4px}.journey>div{padding:16px}.journey h3{font-size:23px}
+.journey em{display:block;min-height:90px;border-bottom:1px solid var(--line)}
+.map{text-align:center}.map b,.map strong,.map span{display:block;padding:12px}.map b{background:var(--product);color:white;width:fit-content;margin:auto;min-width:35%}.map>div{padding-top:32px;position:relative}.map>div:before{content:'';border-left:1px solid;width:0;height:32px;position:absolute;left:50%;top:0}.map>div>div{border-top:1px solid}.map strong{background:var(--bg)}.map span{border-bottom:1px solid var(--line)}
+.flow{width:100%;text-align:center;cursor:zoom-in}.flow span{display:block;text-decoration:underline}.flow svg,#zoom svg{display:block;width:min(100%,540px);margin:auto;color:var(--ink);font:16px Arial}
+.flow rect,#zoom rect,.flow polygon,#zoom polygon{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.flow text,#zoom text{text-anchor:middle;fill:currentColor}
+:is(.flow,#zoom) :is(.n0,.n6){fill:var(--product)}
+:is(.flow,#zoom) :is(.n0,.n6)+text{fill:white}
+#zoom{background:var(--panel);padding:54px 16px 12px;width:min(94vw,850px);overflow:auto}#zoom svg{width:100%;min-width:520px}
+#zoom button{position:sticky;top:0;left:90%;display:block;margin-top:-44px}
+.mocks{background:var(--product);padding:4%;align-items:center}.mocks>div{background:var(--paper);color:#201e1b;padding:14px;border-radius:18px;box-shadow:0 14px 24px #1114;min-height:300px}.mocks>div:nth-child(2){margin-top:45px}.mocks img{width:100%;height:160px;object-fit:cover;margin-top:12px}.mocks>div:last-child img{object-position:15% 30%;clip-path:circle(46%)}.mocks small{font-size:10px}.mocks h3{font-size:22px;margin:12px 0}.spark{display:flex;gap:5px;height:130px;align-items:end;background:#23234b;padding:16px;margin:12px 0}.spark i{background:#bfc3ff;flex:1}
+#screen button{margin:6px 0}#screen .primary,#screen label,#screen input[type=file]{display:block;width:100%;padding:12px 4px}#screen label{cursor:pointer;border-bottom:1px solid #81796855}#screen input[type=file]{height:auto;padding:10px 0}
+#screen .photo{overflow:hidden;margin:10px 0}#screen .photo img{margin:0;height:245px;object-fit:contain}.crop img,.magnify img{transform:scale(1.4)}.magnify img{transform:scale(2);transform-origin:45% 55%}
+#screen button+button{margin-left:4px}#screen small{display:block;margin:12px 0}#screen .controls{flex-wrap:wrap}#screen .controls button{min-width:72px;margin:3px 0}
+@media(max-width:1150px){.journey{grid-template-columns:1fr 1fr}.journey em{min-height:0;padding-bottom:12px}}
+@media(max-width:740px){.matrix>div,.options,.mocks{grid-template-columns:1fr}.mocks{padding:8%}.mocks>div:nth-child(2){margin:0}.journey,.map,.matrix{font-size:14px}.journey>div{padding:10px}.map,.flow{padding:8px}.map>div{gap:4px}.map strong,.map span{padding:10px 2px;overflow-wrap:anywhere}.flow svg{font-size:18px}.mocks img{height:200px}#screen .chart small{color:white}#screen .chart h3{font-size:19px}}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:var(--product);padding:4%;align-items:start}
+.screens button{padding:0;text-align:left;color:white;cursor:zoom-in;font:14px/1.4 Arial}.screens img{display:block;width:100%;border-radius:12px;box-shadow:0 12px 24px #0002;margin-bottom:16px}
+[data-case="2"] .screens{grid-template-columns:1fr 1fr;gap:24px}
+[data-case="2"] .screens button:first-child{grid-column:1/-1;width:80%;margin:auto}
+.slide{background:transparent}.slide button{top:4px;bottom:auto;box-shadow:0 0 4px #1114}
+@media(max-width:650px){.screens,[data-case="2"] .screens{grid-template-columns:1fr;padding:7%;gap:32px}[data-case="2"] .screens button:first-child{width:100%}}

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carolina Miao — UX Designer</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css">
+<header><a href="#" class="logo" aria-label="Carolina Miao home">Cm<span>.</span></a><nav><a href="#work">Work</a><button onclick="about()">About</button><button onclick="studio()">Art</button></nav></header>
+<main></main><footer>© 2026 Carolina Miao <a href="#">Back to top ↑</a></footer>
+<dialog><button class="close" aria-label="Close" onclick="this.parentNode.close()">×</button><article></article></dialog>
+<script>
+const projects=[
+['Art Notes','Consumer · Mobile','Photograph the painting in front of you and get a plain-language guide to what you see.','What makes someone look back at a painting?','Scan a work, read one observation, then find the detail on the canvas.','Watch whether a first-time visitor looks up from the phone without prompting.'],
+['Plate Check','Consumer · Mobile','A photo-based calorie estimate that lets diners correct portions before they log.','How do you show uncertainty in a food photo?','Photograph lunch, check the ingredients and adjust a serving to see the estimated range change.','Ask diners to correct a missed ingredient and explain what the range means.'],
+['Token Ledger','B2B · Web','An AI usage dashboard that helps teams trace a cost spike to a model or project.','Which project drove yesterday’s increase?','Compare daily spend, isolate a project and inspect its model breakdown.','Give a team lead a sample bill and observe how they locate the increase.']]
+const covers=[
+'<div class="frame"><img src="projects/art-notes/night.jpg" alt=""></div><div class="note">01 &nbsp; / &nbsp; Look closer<hr>Why does the<br>sky move?</div>',
+'<div class="scan"></div><div class="estimate">✳ &nbsp; 420–540 kcal</div>',
+'<div class="dash">◈ &nbsp; Token Ledger <hr>Monthly spend<strong>$1,284.50</strong><div class="bars">'+[24,35,29,45,36,34,27,44,58,47,39,56,52,68,59,84,72,93,77,99].map(h=>'<i style="height:'+h+'%"></i>').join('')+'</div>01 Jun <span style="float:right">20 Jun</span></div>']
+const main=document.querySelector('main'),d=document.querySelector('dialog')
+const v='a'
+function cover(i){return '<div aria-hidden="true" class="cover pic'+i+'">'+covers[i]+'</div>'}
+function show(html){d.querySelector('article').innerHTML=html;d.scrollTop=0;if(!d.open)d.showModal()}
+function about(){show('<small>About</small><h2>Carolina Miao</h2><p>I’m Caro, a UX designer studying art and engineering psychology at Tufts.</p><p>When I paint, I decide where your eye lands first. In product design, I ask what you need to see before you can make a decision.</p><button onclick="studio()">See my paintings ↗</button>')}
+function studio(){show('<small>Studio work</small><h2>Paintings</h2>'+['14a','13a','16a','12a','17a'].map((n,i)=>'<img src="p'+n+'.webp" alt="'+['Canal framed by a red column','Hands touching a magenta face','Sunset on a lake','Riverbank through a doorway','Portrait with a cat'][i]+'">').join(''))}
+function project(i){return 'projects/'+['art-notes','plate-check','token-ledger'][i]+'/'}
+function detail(i){location.href=project(i)}
+d.onclick=e=>{if(e.target===d)d.close()}
+function info(i){let p=projects[i];return '<small>'+p[1]+'</small><h2>'+p[0]+' <span>↗</span></h2><p>'+p[2]+'</p>'}
+function render(){
+document.body.className=v
+let label='<div class="label" id="work">Selected work <small>03 &nbsp; / &nbsp; Concepts</small></div>'
+document.querySelector("#projects").innerHTML=label+'<div class="grid">'+projects.map((p,i)=>'<a data-project href="'+project(i)+'">'+cover(i)+info(i)+'</a>').join('')+'</div>'
+}
+</script><script src="home.js"></script><script>
+home()
+render()
+if(location.hash==='#work')document.querySelector('#work').scrollIntoView()
+</script></html>
